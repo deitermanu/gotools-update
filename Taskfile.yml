@@ -1,0 +1,37 @@
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  TOOLS:
+    - github.com/air-verse/air
+    - github.com/bufbuild/buf/cmd/buf
+    - github.com/spf13/cobra-cli
+    - github.com/go-delve/delve/cmd/dlv
+    - mvdan.cc/gofumpt
+    - golang.org/x/tools/cmd/goimports
+    - github.com/golangci/golangci-lint/cmd/golangci-lint
+    - github.com/nametake/golangci-lint-langserver
+    - github.com/fatih/gomodifytags
+    - github.com/haya14busa/goplay/cmd/goplay
+    - golang.org/x/tools/gopls
+    - github.com/cweill/gotests/gotests
+    - github.com/fullstorydev/grpcui/cmd/grpcui
+    - github.com/fullstorydev/grpcurl/cmd/grpcurl
+    - github.com/josharian/impl
+    - github.com/bufbuild/connect-go/cmd/protoc-gen-connect-go
+    - google.golang.org/protobuf/cmd/protoc-gen-go
+    - google.golang.org/grpc/cmd/protoc-gen-go-grpc
+    - honnef.co/go/tools/cmd/staticcheck
+    - github.com/swaggo/swag/cmd/swag
+    - github.com/go-task/task/v3/cmd/task
+    - github.com/caddyserver/xcaddy/cmd/xcaddy
+
+tasks:
+  update-tools:
+    desc: "Update all Go tools to the latest version"
+    cmds:
+      - for:
+          var: TOOLS
+          as: TOOL
+        cmd: go install {{.TOOL}}@latest
